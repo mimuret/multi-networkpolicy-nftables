@@ -1892,8 +1892,8 @@ var _ = Describe("NFTables Functions", func() {
 				// New commands to verify
 				"add chain inet multi_networkpolicy cnp-ipv4block { comment \"MultiNetworkPolicy default/ipv4-ipblock-policy\" ; }",
 				"add rule inet multi_networkpolicy ingress jump cnp-ipv4block comment \"default/ipv4-ipblock-policy\"",
-				"add set inet multi_networkpolicy snp-ipv4block_ingress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; comment \"CIDRs for default/ipv4-ipblock-policy\" ; }",
-				"add set inet multi_networkpolicy snp-ipv4block_ingress_ipv4_except_0 { type ipv4_addr ; flags interval ; comment \"Excepts for default/ipv4-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-ipv4block_ingress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; auto-merge ; comment \"CIDRs for default/ipv4-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-ipv4block_ingress_ipv4_except_0 { type ipv4_addr ; flags interval ; auto-merge ; comment \"Excepts for default/ipv4-ipblock-policy\" ; }",
 				"add element inet multi_networkpolicy snp-ipv4block_ingress_ipv4_cidr_0 { 10.0.0.0/24 }",
 				"add element inet multi_networkpolicy snp-ipv4block_ingress_ipv4_except_0 { 10.0.0.1/32 }",
 				"add element inet multi_networkpolicy snp-ipv4block_ingress_ipv4_except_0 { 10.0.0.2/32 }",
@@ -1987,8 +1987,8 @@ var _ = Describe("NFTables Functions", func() {
 				// New commands to verify
 				"add chain inet multi_networkpolicy cnp-ipv6block { comment \"MultiNetworkPolicy default/ipv6-ipblock-policy\" ; }",
 				"add rule inet multi_networkpolicy ingress jump cnp-ipv6block comment \"default/ipv6-ipblock-policy\"",
-				"add set inet multi_networkpolicy snp-ipv6block_ingress_ipv6_cidr_0 { type ipv6_addr ; flags interval ; comment \"CIDRs for default/ipv6-ipblock-policy\" ; }",
-				"add set inet multi_networkpolicy snp-ipv6block_ingress_ipv6_except_0 { type ipv6_addr ; flags interval ; comment \"Excepts for default/ipv6-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-ipv6block_ingress_ipv6_cidr_0 { type ipv6_addr ; flags interval ; auto-merge ; comment \"CIDRs for default/ipv6-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-ipv6block_ingress_ipv6_except_0 { type ipv6_addr ; flags interval ; auto-merge ; comment \"Excepts for default/ipv6-ipblock-policy\" ; }",
 				"add element inet multi_networkpolicy snp-ipv6block_ingress_ipv6_cidr_0 { 2001:db8::/32 }",
 				"add element inet multi_networkpolicy snp-ipv6block_ingress_ipv6_except_0 { 2001:db8::1/128 }",
 				"add rule inet multi_networkpolicy cnp-ipv6block iifname @smi-ipv6block ip6 saddr @snp-ipv6block_ingress_ipv6_cidr_0 ip6 saddr != @snp-ipv6block_ingress_ipv6_except_0 accept",
@@ -2085,8 +2085,8 @@ var _ = Describe("NFTables Functions", func() {
 				// New commands to verify
 				"add chain inet multi_networkpolicy cnp-dualblock { comment \"MultiNetworkPolicy default/dual-ipblock-policy\" ; }",
 				"add rule inet multi_networkpolicy ingress jump cnp-dualblock comment \"default/dual-ipblock-policy\"",
-				"add set inet multi_networkpolicy snp-dualblock_ingress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; comment \"CIDRs for default/dual-ipblock-policy\" ; }",
-				"add set inet multi_networkpolicy snp-dualblock_ingress_ipv6_cidr_0 { type ipv6_addr ; flags interval ; comment \"CIDRs for default/dual-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-dualblock_ingress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; auto-merge ; comment \"CIDRs for default/dual-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-dualblock_ingress_ipv6_cidr_0 { type ipv6_addr ; flags interval ; auto-merge ; comment \"CIDRs for default/dual-ipblock-policy\" ; }",
 				"add element inet multi_networkpolicy snp-dualblock_ingress_ipv4_cidr_0 { 10.0.0.0/24 }",
 				"add element inet multi_networkpolicy snp-dualblock_ingress_ipv6_cidr_0 { 2001:db8::/32 }",
 				"add rule inet multi_networkpolicy cnp-dualblock iifname @smi-dualblock ip saddr @snp-dualblock_ingress_ipv4_cidr_0 accept",
@@ -2230,11 +2230,11 @@ var _ = Describe("NFTables Functions", func() {
 				"add chain inet multi_networkpolicy cnp-mixed { comment \"MultiNetworkPolicy default/mixed-policy\" ; }",
 				"add rule inet multi_networkpolicy ingress jump cnp-mixed comment \"default/mixed-policy\"",
 				"add set inet multi_networkpolicy snp-mixed_ingress_ipv4_eth1_0 { type ipv4_addr ; comment \"Addresses for default/mixed-policy\" ; }",
-				"add set inet multi_networkpolicy snp-mixed_ingress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; comment \"CIDRs for default/mixed-policy\" ; }",
+				"add set inet multi_networkpolicy snp-mixed_ingress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; auto-merge ; comment \"CIDRs for default/mixed-policy\" ; }",
 				"add element inet multi_networkpolicy snp-mixed_ingress_ipv4_eth1_0 { 10.0.1.1 }",
 				"add element inet multi_networkpolicy snp-mixed_ingress_ipv4_cidr_0 { 192.168.1.0/24 }",
 				"add rule inet multi_networkpolicy cnp-mixed iifname eth1 ip saddr @snp-mixed_ingress_ipv4_eth1_0 meta l4proto tcp th dport { 80 } accept",
-				"add set inet multi_networkpolicy snp-mixed_ingress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; comment \"CIDRs for default/mixed-policy\" ; }",
+				"add set inet multi_networkpolicy snp-mixed_ingress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; auto-merge ; comment \"CIDRs for default/mixed-policy\" ; }",
 				"add rule inet multi_networkpolicy cnp-mixed iifname eth1 ip saddr 10.0.1.1 accept",
 				"", // Empty line at the end
 			}
@@ -3857,6 +3857,7 @@ var _ = Describe("NFTables Functions", func() {
 					Expect(line).To(ContainSubstring(setType))
 					Expect(line).To(ContainSubstring(setComment))
 					Expect(line).To(ContainSubstring("flags interval"))
+					Expect(line).To(ContainSubstring("auto-merge"))
 					setFound = true
 					break
 				}
@@ -3901,6 +3902,7 @@ var _ = Describe("NFTables Functions", func() {
 					Expect(line).To(ContainSubstring(setType))
 					Expect(line).To(ContainSubstring(setComment))
 					Expect(line).NotTo(ContainSubstring("flags interval"))
+					Expect(line).NotTo(ContainSubstring("auto-merge"))
 					setFound = true
 					break
 				}
@@ -4754,8 +4756,8 @@ var _ = Describe("NFTables Functions", func() {
 				// New commands to check
 				"add chain inet multi_networkpolicy cnp-ipv4block { comment \"MultiNetworkPolicy default/ipv4-ipblock-policy\" ; }",
 				"add rule inet multi_networkpolicy egress jump cnp-ipv4block comment \"default/ipv4-ipblock-policy\"",
-				"add set inet multi_networkpolicy snp-ipv4block_egress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; comment \"CIDRs for default/ipv4-ipblock-policy\" ; }",
-				"add set inet multi_networkpolicy snp-ipv4block_egress_ipv4_except_0 { type ipv4_addr ; flags interval ; comment \"Excepts for default/ipv4-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-ipv4block_egress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; auto-merge ; comment \"CIDRs for default/ipv4-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-ipv4block_egress_ipv4_except_0 { type ipv4_addr ; flags interval ; auto-merge ; comment \"Excepts for default/ipv4-ipblock-policy\" ; }",
 				"add element inet multi_networkpolicy snp-ipv4block_egress_ipv4_cidr_0 { 10.0.0.0/24 }",
 				"add element inet multi_networkpolicy snp-ipv4block_egress_ipv4_except_0 { 10.0.0.1/32 }",
 				"add element inet multi_networkpolicy snp-ipv4block_egress_ipv4_except_0 { 10.0.0.2/32 }",
@@ -4848,8 +4850,8 @@ var _ = Describe("NFTables Functions", func() {
 				// New commands to check
 				"add chain inet multi_networkpolicy cnp-ipv6block { comment \"MultiNetworkPolicy default/ipv6-ipblock-policy\" ; }",
 				"add rule inet multi_networkpolicy egress jump cnp-ipv6block comment \"default/ipv6-ipblock-policy\"",
-				"add set inet multi_networkpolicy snp-ipv6block_egress_ipv6_cidr_0 { type ipv6_addr ; flags interval ; comment \"CIDRs for default/ipv6-ipblock-policy\" ; }",
-				"add set inet multi_networkpolicy snp-ipv6block_egress_ipv6_except_0 { type ipv6_addr ; flags interval ; comment \"Excepts for default/ipv6-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-ipv6block_egress_ipv6_cidr_0 { type ipv6_addr ; flags interval ; auto-merge ; comment \"CIDRs for default/ipv6-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-ipv6block_egress_ipv6_except_0 { type ipv6_addr ; flags interval ; auto-merge ; comment \"Excepts for default/ipv6-ipblock-policy\" ; }",
 				"add element inet multi_networkpolicy snp-ipv6block_egress_ipv6_cidr_0 { 2001:db8::/32 }",
 				"add element inet multi_networkpolicy snp-ipv6block_egress_ipv6_except_0 { 2001:db8::1/128 }",
 				"add rule inet multi_networkpolicy cnp-ipv6block oifname @smi-ipv6block ip6 daddr @snp-ipv6block_egress_ipv6_cidr_0 ip6 daddr != @snp-ipv6block_egress_ipv6_except_0 accept",
@@ -4945,8 +4947,8 @@ var _ = Describe("NFTables Functions", func() {
 				// New commands to check
 				"add chain inet multi_networkpolicy cnp-dualblock { comment \"MultiNetworkPolicy default/dual-ipblock-policy\" ; }",
 				"add rule inet multi_networkpolicy egress jump cnp-dualblock comment \"default/dual-ipblock-policy\"",
-				"add set inet multi_networkpolicy snp-dualblock_egress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; comment \"CIDRs for default/dual-ipblock-policy\" ; }",
-				"add set inet multi_networkpolicy snp-dualblock_egress_ipv6_cidr_0 { type ipv6_addr ; flags interval ; comment \"CIDRs for default/dual-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-dualblock_egress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; auto-merge ; comment \"CIDRs for default/dual-ipblock-policy\" ; }",
+				"add set inet multi_networkpolicy snp-dualblock_egress_ipv6_cidr_0 { type ipv6_addr ; flags interval ; auto-merge ; comment \"CIDRs for default/dual-ipblock-policy\" ; }",
 				"add element inet multi_networkpolicy snp-dualblock_egress_ipv4_cidr_0 { 10.0.0.0/24 }",
 				"add element inet multi_networkpolicy snp-dualblock_egress_ipv6_cidr_0 { 2001:db8::/32 }",
 				"add rule inet multi_networkpolicy cnp-dualblock oifname @smi-dualblock ip daddr @snp-dualblock_egress_ipv4_cidr_0 accept",
@@ -5090,7 +5092,7 @@ var _ = Describe("NFTables Functions", func() {
 				// New commands to check
 				"add chain inet multi_networkpolicy cnp-mixed { comment \"MultiNetworkPolicy default/mixed-policy\" ; }",
 				"add rule inet multi_networkpolicy egress jump cnp-mixed comment \"default/mixed-policy\"",
-				"add set inet multi_networkpolicy snp-mixed_egress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; comment \"CIDRs for default/mixed-policy\" ; }",
+				"add set inet multi_networkpolicy snp-mixed_egress_ipv4_cidr_0 { type ipv4_addr ; flags interval ; auto-merge ; comment \"CIDRs for default/mixed-policy\" ; }",
 				"add set inet multi_networkpolicy snp-mixed_egress_ipv4_eth1_0 { type ipv4_addr ; comment \"Addresses for default/mixed-policy\" ; }",
 				"add element inet multi_networkpolicy snp-mixed_egress_ipv4_cidr_0 { 192.168.1.0/24 }",
 				"add element inet multi_networkpolicy snp-mixed_egress_ipv4_eth1_0 { 10.0.1.1 }",

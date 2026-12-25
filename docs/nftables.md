@@ -242,6 +242,7 @@ For CIDR-based rules with sets:
 set snp-365f0b66bf7ef65c_ingress_ipv4_cidr_0 {
     type ipv4_addr
     flags interval
+    auto-merge
     comment "CIDRs for default/web-policy"
     elements = { 10.0.0.0/8, 192.168.0.0/16 }
 }
@@ -345,6 +346,7 @@ table inet multi_networkpolicy {
     set snp-365f0b66bf7ef65c_ingress_ipv4_cidr_0 {
         type ipv4_addr
         flags interval
+        auto-merge
         comment "CIDRs for default/web-policy"
         elements = { 10.0.0.0/24, 10.0.2.0/23, 10.0.4.0/22, ... }
     }
@@ -529,7 +531,7 @@ iifname net2 ip saddr 10.244.1.6 accept
 2. **Connection Tracking**: Reduces per-packet processing for established flows
 3. **Interface Sets**: Efficient interface matching using sets
 4. **Rule Consolidation**: Combines similar rules where possible
-5. **Interval Sets**: Efficient CIDR range matching with interval flag
+5. **Interval Sets**: Efficient CIDR range matching with interval flag; `auto-merge` lets overlapping CIDRs coexist in one set
 6. **Early Exit**: Reverse rules placed first for quick hairpinning decision
 7. **Common Rules**: Shared rules (ICMP, custom rules) evaluated once per packet
 

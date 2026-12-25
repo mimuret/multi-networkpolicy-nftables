@@ -964,6 +964,8 @@ func createAndPopulateIPSet(tx *knftables.Transaction, name string, setType stri
 
 	if needsIntervalFlag {
 		set.Flags = []knftables.SetFlag{knftables.IntervalFlag}
+		// Without auto-merge, nft rejects overlapping CIDRs with "conflicting intervals specified"
+		set.AutoMerge = knftables.PtrTo(true)
 	}
 
 	tx.Add(set)

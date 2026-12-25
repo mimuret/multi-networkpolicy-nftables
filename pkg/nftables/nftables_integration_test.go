@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
 
 	"github.com/containernetworking/plugins/pkg/ns"
 	"github.com/containernetworking/plugins/pkg/testutils"
@@ -207,6 +208,57 @@ var _ = Describe("NFTables Simple Integration Tests", func() {
 			}
 
 			return verifyNFTablesGoldenFile("comprehensive-policy.nft")
+		})
+		Expect(err).NotTo(HaveOccurred())
+	})
+
+	It("should handle overlapping CIDRs in the same rule", func() {
+		defer GinkgoRecover()
+
+		netNS, err := testutils.NewNS()
+		Expect(err).NotTo(HaveOccurred())
+		defer netNS.Close()
+
+		err = netNS.Do(func(_ ns.NetNS) error {
+			runtime.LockOSThread()
+			defer runtime.UnlockOSThread()
+
+			nftablesWithPods := &NFTables{
+				Client: createFakeClient([]*corev1.Pod{targetPod}),
+			}
+
+			peers := []multiv1beta1.MultiNetworkPolicyPeer{
+				{IPBlock: &multiv1beta1.IPBlock{CIDR: "10.0.0.0/8", Except: []string{"10.1.0.0/16", "10.1.1.0/24"}}},
+				{IPBlock: &multiv1beta1.IPBlock{CIDR: "10.2.0.0/16"}},
+				{IPBlock: &multiv1beta1.IPBlock{CIDR: "2001:db8::/32", Except: []string{"2001:db8:1::/48", "2001:db8:1:1::/64"}}},
+				{IPBlock: &multiv1beta1.IPBlock{CIDR: "2001:db8:2::/48"}},
+			}
+
+			policy := createDenyAllPolicy("overlapping-cidrs", "test-ns")
+			policy.Spec.Ingress = []multiv1beta1.MultiNetworkPolicyIngressRule{{From: peers}}
+			policy.Spec.Egress = []multiv1beta1.MultiNetworkPolicyEgressRule{{To: peers}}
+
+			err = nftablesWithPods.enforcePolicy(ctx, targetPod, matchedInterfaces, policy, logger)
+			if err != nil {
+				return err
+			}
+
+			dump, err := dumpNFTRules()
+			if err != nil {
+				return err
+			}
+
+			// Overlapping CIDRs are merged into the widest one, for both ingress and egress
+			for _, elements := range []string{
+				"elements = { 10.0.0.0/8 }",
+				"elements = { 10.1.0.0/16 }",
+				"elements = { 2001:db8::/32 }",
+				"elements = { 2001:db8:1::/48 }",
+			} {
+				Expect(strings.Count(dump, elements)).To(Equal(2), "unexpected count of %q in:\n%s", elements, dump)
+			}
+
+			return nil
 		})
 		Expect(err).NotTo(HaveOccurred())
 	})
